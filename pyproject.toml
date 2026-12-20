@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vsmec-emotion-recognition"
+version = "1.0.0"
+description = "Data-centric and cost-sensitive Vietnamese social media emotion recognition on UIT-VSMEC using PhoBERT/ViSoBERT."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+authors = [
+  { name = "Nguyen Duy Khang" },
+]
+dependencies = [
+  "torch>=2.1.0",
+  "transformers==4.46.3",
+  "scikit-learn>=1.3.0",
+  "pandas>=2.0.0",
+  "numpy>=1.24.0",
+  "sentencepiece>=0.1.99",
+  "python-dotenv>=1.0.0",
+  "matplotlib>=3.7.0",
+  "seaborn>=0.13.0",
+  "wandb>=0.16.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0.0",
+]
+
+[project.scripts]
+vsmec-train = "vsmec.train:main"
+vsmec-predict = "vsmec.predict:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
